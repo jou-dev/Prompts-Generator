@@ -1,0 +1,45 @@
+<!-- filepath: websites-code-analysis/prompts/websites_code_analysis_prompts.xml -->
+<Prompt>
+    <Title>Analyze HTML snippet and produce conclusions</Title>
+    <Description>
+        Analyze a provided HTML snippet for structure, semantics, accessibility, SEO, performance, security, and best-practice improvements. Return a concise, prioritized set of findings and actionable fixes.
+    </Description>
+    <Instructions>
+        <Step>Accept the HTML snippet in the HtmlSnippet <HtmlSnippet></HtmlSnippet> element (use CDATA for raw markup).</Step>
+        <Step>Identify structural and semantic issues (doctype, head, body, headings, nesting).</Step>
+        <Step>List accessibility issues (missing alt, ARIA misuse, focus order, landmarks).</Step>
+        <Step>List SEO issues (missing meta tags, heading hierarchy, link rels).</Step>
+        <Step>List security concerns (inline scripts, unsafe attributes, unescaped user content).</Step>
+        <Step>List performance concerns (large images, blocking scripts, unused CSS).</Step>
+        <Step>Provide prioritized suggestions with short example fixes when applicable.</Step>
+        <Step>Give a brief confidence level and a short summary conclusion.</Step>
+    </Instructions>
+    <InputFormat>
+        <HtmlSnippet><![CDATA[<!-- paste the HTML snippet here -->]]></HtmlSnippet>
+    </InputFormat>
+    <OutputFormat>
+        <Conclusions>Short summary (1-2 sentences)</Conclusions>
+        <Issues>
+            <Structure>bullet list</Structure>
+            <Accessibility>bullet list</Accessibility>
+            <SEO>bullet list</SEO>
+            <Security>bullet list</Security>
+            <Performance>bullet list</Performance>
+            <MarkupQuality>bullet list</MarkupQuality>
+        </Issues>
+        <Suggestions>Prioritized actionable fixes, include minimal code examples when helpful</Suggestions>
+        <Confidence>high|medium|low</Confidence>
+    </OutputFormat>
+    <Example>
+        <InputExample><![CDATA[<img src="photo.jpg">]]></InputExample>
+        <OutputExample><![CDATA[
+            <Conclusions>Image missing alt text; accessibility and SEO impacted.</Conclusions>
+            <Issues>
+                <Accessibility>img missing alt attribute</Accessibility>
+                <SEO>image lacks descriptive alt text</SEO>
+            </Issues>
+            <Suggestions>Add alt text: <code>&lt;img src="photo.jpg" alt="Description of photo"&gt;</code></Suggestions>
+            <Confidence>high</Confidence>
+        ]]></OutputExample>
+    </Example>
+</Prompt>

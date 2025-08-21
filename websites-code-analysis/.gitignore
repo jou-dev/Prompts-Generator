@@ -1,0 +1,8 @@
+# filepath: c:\Users\mahdi\work\cyberspace\projects\prompt_engineering\websites-code-analysis\.gitignore
+# Ignore Python cache, VSCode, and OS files
+__pycache__/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+```
