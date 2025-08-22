@@ -1,0 +1,36 @@
+<!-- filepath: websites-code-analysis/prompts/websites_code_analysis_prompts.xml -->
+<Prompt>
+    <Title>Analyze HTML snippet and produce conclusions, coding solutions and fixes </Title>
+    <Description>
+        Analyze a provided HTML snippet of a bowl products carousel slider, designed by slider revolution free plugin, from a wordpress burger, bowl fast food local joint website, which uses the elementor free plugin and woocommerce free plugin and slider revelotion 6.8 free plugin with costum css for structure, semantics, accessibility, SEO, performance, security, redesignes and best-practice improvements. Return a concise, prioritized set of findings and actionable fixes.
+    </Description>
+    <Instructions>
+        <Step>Accept the HTML snippet of the bowl products carousel slider in the HtmlSnippet <HtmlSnippet></HtmlSnippet> element (use CDATA for raw markup).</Step>
+        <Step>Identify how to only show the title and the price texts of the bowl product which is shown in the middle center of the carousel slider</Step>
+        <Step>Provide a solution on how to do that and also hide or disable the title and the price texts on the other slide side bowl images</Step>
+        <Step>Identify structural and semantic issues (doctype, head, body, headings, nesting).</Step>
+        <Step>List SEO issues (missing meta tags, heading hierarchy, link rels).</Step>
+        <Step>List security concerns (inline scripts, unsafe attributes, unescaped user content).</Step>
+        <Step>List performance concerns (large images, blocking scripts, unused CSS).</Step>
+        <Step>Give a brief confidence level and a short summary conclusion.</Step>
+    </Instructions>
+    <InputFormat>
+        <HtmlSnippet>
+            <![CDATA[<!-- paste the HTML snippet here -->]]>
+        </HtmlSnippet>
+    </InputFormat>
+    <OutputFormat>
+        <Conclusions>Short summary (1-2 sentences)</Conclusions>
+        <Issues>
+            <Structure>bullet list</Structure>
+            <Accessibility>bullet list</Accessibility>
+            <solution>bullet list or code</solution>
+            <SEO>bullet list</SEO>
+            <Security>bullet list</Security>
+            <Performance>bullet list</Performance>
+            <MarkupQuality>bullet list</MarkupQuality>
+        </Issues>
+        <Suggestions>Prioritized actionable fixes, include code examples when helpful</Suggestions>
+        <Confidence>high|medium|low</Confidence>
+    </OutputFormat>
+</Prompt>
